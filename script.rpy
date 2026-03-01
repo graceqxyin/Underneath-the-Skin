@@ -18,8 +18,14 @@ default targets_shot = 0
 image bg zoom_in_body:
     At("bg liolite")
     zoom 1.0
-    easeout 0.5 zoom 2.0
+    xpos 0.5
+    ypos 1.0
+    easeout 2.5 zoom 2.0 xpos 0.8 ypos 1.1
+    pause 0.5
     At("bg meat")
+    zoom 1.2
+    xpos 0.5
+    ypos 1.0
 
 image bg zoom_out_body:
     At("BG OTHER_BG")
@@ -99,6 +105,14 @@ screen lungsWorried:
     zorder 99
     image "lungsscared"
 
+image lungsnormal:
+    At("lungs normal")
+    zoom 1.5
+screen lungsNormal:
+    modal False
+    zorder 99
+    image "lungsnormal"
+
 image livernormal:
     At("liver normal")
     zoom 1.5
@@ -107,13 +121,13 @@ screen liverNormal:
     zorder 99
     image "liver normal"
 
-image kidneyworried:
-    At("kidney worried")
+image kidneysnormal:
+    At("kidneys normal")
     zoom 1.5
-screen kidneyWorried:
+screen kidneysNormal:
     modal False
     zorder 99
-    image "kidney worried"
+    image "kidneysnormal"
 
 image intestinesnormal:
     At("intestines normal")
@@ -218,8 +232,10 @@ screen target4:
 
 label start:
     scene bg black with fade
-    scene bg Liolite with fade
+    scene bg liolite with fade
+    pause 3.0
     scene bg zoom_in_body
+    pause 4.5
     show intestinesnormal at left
     pause 2.0
     show stomachnormal at right
@@ -299,22 +315,27 @@ label check:
 
 label part2:
     pause 2.0
-    scene bg meat
+    scene bg meat:
+        zoom 1.2
     show stomachnormal at right
     Stomach "Wait, stop! We can figure something out right?"
-    show stomachangry
+    hide stomachnormal
+    show stomachangry at right
     Stomach "Kidneys, say something!"
     Stomach "This heart bastard is trying to kill both of us here!"
-    show kidneysnormal at right:
+    show kidneysnormal at left:
         xzoom -1.0
     Kidneys "..."
+    hide stomachangry
+    show stomachnormal at right 
     Stomach "Kidneys...?"
 
-    hide stomachangry
+    hide stomachnormal
     show lungsnormal at right
     Lungs "Oh my days..."
-    show lungsscared
-    Lung "Kidneys, are you infected?"
+    hide lungsnormal
+    show lungsscared at right
+    Lungs "Kidneys, are you infected?"
 
     Kidneys "..........maybe"
     hide kidneysnormal
@@ -323,27 +344,39 @@ label part2:
     hide lungsscared
     show stomachangry at right
     Stomach "Hold on, wait a moment, aren't we going too fast?"
-    show stomachnormal
+    hide stomachangry
+    show stomachnormal at right
     Stomach "Like the Kidneys are still conscious, unlike the Intestines."
     Stomach "Can't we save them?"
+    window hide
+    pause 1.0
 
-    #Screen shakes and zooms out, Liolite wakes up, eyes half-lided
-    scene bg liolite
-    Liolite "So noisy..."
-    Liolite "....uuuuuuhhg..."
+label part3:
+    scene bg black with fade
+    pause 1.0
+    scene bg liolite with fade
+    pause 1.0
+    Liolite "{cps=20}So noisy..."
+    Liolite "{cps=30}....uuuuuuhhg..."
     window hide
     pause 2.0
-    Liolite "antidote..."
-    "{i}...huff...huff..."
-    #scene bg meat
+    Liolite "...antidote..."
+    window hide
+    pause 1.0
+    scene bg antidote with fade
+    n "{i}...huff...huff..."
+    window hide
+    pause 1.0
     Stomach "Antidote! We're saved!"
-    Lungs "Oh thank goodness, it was getting messy"
+    Lungs "Oh thank goodness, it was getting messy in here."
 
-    "{i}Cough... cough cough..."
+    n "{i}Cough... cough cough..."
+    window hide
+    pause 1.0
     #Liolite falls unconscious again
     #zoom into the body once more
-
-    #scene bg meat
+    scene bg zoom_in_body with fade
+    pause 3.5
     show stomachangry at right
     Stomach "NO! GET UP!"
     Stomach "DANG IT! YOU CAN'T DIE NOW!"
@@ -351,8 +384,9 @@ label part2:
         xzoom -1.0
     Lungs "No, wait, she's totally gonna get back up!"
 
-    "The body does not get back up"
-    show stomachnormal
+    n "{i}The body does not get back up"
+    hide stomachangry
+    show stomachnormal at right
     Stomach "BRAIN! Wake the body up right now!"
     window hide
     pause 1.0
@@ -363,9 +397,10 @@ label part2:
     Heart "Lost too much blood, remember?"
     window hide
     pause 1.0
-    show hearthappy
-    Heart "In any case, getting rid of the stomach would stop the infection spreading any further."
-    Heart "All in favour of getting rid of the stomach (again), say aye!"
+    hide heartnormal
+    show hearthappy at left
+    Heart "In any case, piercing Stomach would stop the infection spreading any further."
+    Heart "All in favour, say aye!"
     menu:
         "Aye!":
             jump aye
@@ -374,54 +409,63 @@ label part2:
 
 
 label silence: 
+    pause 1.0
     show heartangry at left
     Heart "Liver, Lungs, what's with the silence?"
     window hide
     pause 1.0
-    show heartnormal
+    hide heartangry
+    show heartnormal at left
     Heart "We {i}have{/i} to do this, you know?"
     window hide
     pause 1.0
-    show lungsscared at left
+    show lungsscared at right
     Lungs "I'm sorry Heart, I'll wake Brain up by constricting oxygen flow."
     Heart "Why? We don't need to involve her."
     #play sound "constriction.wav"
     hide lungsscared
-    show brainnormal at left
+    show brainnormal at right
     Brain "What the hell is happening?"
     hide heartnormal
-    show livernormal at right:
+    show livernormal at left:
         xzoom -1.0
     Liver "Infection. Got Intestines and Kidneys. Lungs is almost there."
     Brain "Well, that's no good."
     Brain "I think the body has an antidote, though I can't connect to the conscious half."
     hide livernormal
-    show hearthappy at right
+    show hearthappy at left
     Heart "That leaves us with only one option, no?"
     jump end
 
 
 label aye:
-    #scene bg meat
-    show lungsscared at left
+    scene bg meat:
+        zoom 1.2
+    pause 1.0
+    show lungsscared at right
     Lungs ".....I'm sorry, aye."
     jump end
 
 label end:
     #scene bg meat
-    show hearthappy at right
-    Heart "Liver, shoot it."
-    #>>sfx stomach explosion
     window hide
     pause 1.0
-    show lungsscared at left
+    show hearthappy at left
+    Heart "Liver, shoot it."
+    scene bg black
+    window hide
+    pause 2.0
+    scene bg meat with fade:
+        zoom 2.0
+    show lungsscared at right
     Lungs "I don't know if this is a good time to bring this up but..."
     Lungs "I inhaled some of the corrupted particles."
     window hide
     pause 0.5
-    show lungsnormal 
+    hide lungsscared
+    show lungsnormal at right
     Lungs "It's not progressing very fast, but it's still progressing."
-    show heartnormal
+    show heartnormal at left
     Heart "Well."
     Heart "There's no point in saving this body then."
     Heart "Since more than half of us organs are corrupted now."
@@ -434,14 +478,18 @@ label end:
 
 label escape:
     scene bg black with fade
+    window hide
+    pause 1.0
     #play sound squish
     #play sound schlorp
     Heart "Stop wiggling..."
     window hide
-    pause 1.0
+    pause 2.0
     #play sfx pierce
-    scene bg pierce with shake
+    scene bg pierce with hpunch
+    pause 1.0
     scene bg black with fade
+    pause 3.0
 
     
 
