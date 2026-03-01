@@ -9,22 +9,119 @@ define Liver = Character("Liver", what_slow_cps=50, who_color="#000000", what_fo
 define Stomach = Character("Stomach", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
 define Brain = Character("Brain", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
 define Kidneys = Character("Kidneys", what_slow_cps=20, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
-define Intestines = Character("Intestine", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
+define Intestines = Character("Intestines", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
+define n = Character(" ", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
+define Liolite = Character("Liolite", what_slow_cps=50, who_color="#000000", what_font="fonts/BpmfIansui-Regular.ttf", who_font="fonts/BpmfIansui-Regular.ttf", what_size=50, who_size=60)
+
+default targets_shot = 0
 
 image bg zoom_in_body:
-    At("bg sammydying1")
-    pause 0.3
+    At("bg liolite")
+    zoom 1.0
+    easeout 0.5 zoom 2.0
+    At("bg meat")
 
-image heartimg:
-    zoom 0.80
-    At("jaehrim")
-    yalign 0.98
-    xalign 0.05
-    xzoom -1.0
-screen Heart:
+image bg zoom_out_body:
+    At("BG OTHER_BG")
+    zoom 1.0
+    easeout 0.5 zoom 0.5
+    At("1st bg")
+
+image heartnormal:
+    At("heart normal")
+    zoom 1.5
+screen heartNormal:
     modal False
-    zorder 101
-    image "heartimg"
+    zorder 99
+    image "heartnormal"
+
+image heartangry:
+    At("heart angry")
+    zoom 1.5
+screen heartAngry:
+    modal False
+    zorder 99
+    image "heartangry"
+
+image heartbegging:
+    At("heart begging")
+    zoom 1.5
+screen heartBegging:
+    modal False
+    zorder 99
+    image "heartbegging"
+
+image hearthappy:
+    At("heart happy")
+    zoom 1.5
+screen heartHappy:
+    modal False
+    zorder 99
+    image "hearthappy"
+
+image heartscared:
+    At("heart scared")
+    zoom 1.5
+screen heartScared:
+    modal False
+    zorder 99
+    image "heartscared"
+
+image brainnormal:
+    At("brain normal")
+    zoom 1.5
+screen brainNormal:
+    modal False
+    zorder 99
+    image "brain normal"   
+
+image stomachnormal:
+    At("stomach normal")
+    zoom 1.5
+screen stomachNormal:
+    modal False
+    zorder 99
+    image "stomachnormal"
+
+image stomachangry:
+    At("stomach angry")
+    zoom 1.5
+screen stomachAngry:
+    modal False
+    zorder 99
+    image "stomachangry"
+
+image lungsscared:
+    At("lungs worried")
+    zoom 1.5
+screen lungsWorried:
+    modal False
+    zorder 99
+    image "lungsscared"
+
+image livernormal:
+    At("liver normal")
+    zoom 1.5
+screen liverNormal:
+    modal False
+    zorder 99
+    image "liver normal"
+
+image kidneyworried:
+    At("kidney worried")
+    zoom 1.5
+screen kidneyWorried:
+    modal False
+    zorder 99
+    image "kidney worried"
+
+image intestinesnormal:
+    At("intestines normal")
+    zoom 1.5
+screen intestinesNormal:
+    modal False
+    zorder 99
+    image "intestinesnormal"
 
 init python:
     import random
@@ -37,131 +134,314 @@ init python:
     y_rand4 = random.uniform(0.25, 0.75)
     x_rand4 = random.uniform(0.25, 0.75)
 
+#xpos 0
+#easin 5 xpos 0.2
+
+image aim:
+    zoom 2
+    At("aim_img.png")
+
+image aim_dark:
+    zoom 2
+    At("aim_img_dark.png")
+
+image splat:
+    zoom 2
+    At("splat_img.png")
+
+default button1_clicked = False
+default button2_clicked = False
+default button3_clicked = False
+default button4_clicked = False
+
 screen target1:
     modal True
     imagebutton:
         yalign y_rand
         xalign x_rand
-    
+        if button1_clicked:
+            sensitive False
+            idle "splat"
+            #at splat
+        else:
+            sensitive True
+            idle "aim"
+            hover "aim_dark"
+        action [SetVariable("button1_clicked", True)]
+
 screen target2:
     modal True
     imagebutton:
         yalign y_rand2
         xalign x_rand2
+        if button2_clicked:
+            sensitive False
+            idle "splat"
+            #at splat
+        else:
+            sensitive True
+            idle "aim"
+            hover "aim_dark"
+        action [SetVariable("button2_clicked", True)]
 
 screen target3:
     modal True
     imagebutton:
         yalign y_rand3
         xalign x_rand3
+        if button3_clicked:
+            sensitive False
+            idle "splat"
+            #at splat
+        else:
+            sensitive True
+            idle "aim"
+            hover "aimg_dark"
+        action [SetVariable("button3_clicked", True)]
 
 screen target4:
     modal True
     imagebutton:
         yalign y_rand4
         xalign x_rand4
+        if button4_clicked:
+            sensitive False
+            idle "splat"
+            #at splat
+        else:
+            sensitive True
+            idle "aim"
+            hover "aim"
+        action [SetVariable("button4_clicked", True)]
 
 
 
 label start:
-    
-    "testing"
-    "[y_rand] and [x_rand]"
-    "and"
-    "[y_rand2] and [x_rand2]"
-
+    scene bg black with fade
+    scene bg Liolite with fade
+    scene bg zoom_in_body
+    show intestinesnormal at left
+    pause 2.0
+    show stomachnormal at right
     Stomach "Holy crap, I think the intestines are done for now."
     Intestines "..."
+    hide stomachnormal
+    show livernormal at right
     Liver "It's spreading. The corruption."
+    window hide
     pause 1.0
+    hide intestinesnormal
+    show heartnormal at left
     Heart "Are the Intestines... dead?"
+    hide livernormal
+    show stomachnormal at right
     Stomach "Yeah, I think so."
+    window hide
     pause 1.0
+    hide heartnormal
+    show heartscared at left
     Heart "HOLY CRAP THEY'RE DEAD"
+    hide stomachnormal
+    show stomachangry at right
+    
     Stomach "Yeah, that's what I said! 10 seconds ago!"
+    hide stomachangry
+    show stomachnormal at right
     Stomach "We should probably, like, do something about this?"
-    Stomach "Preferably, like, right now?"
+    Stomach "Preferably right now?"
+    hide heartscared
+    show heartnormal at left
     Heart "Ok, well, if you poke a hole into yourself then the hydrochloric acid should melt the Intestines right?"
+    window hide
+    pause 1.0
+    hide stomachnormal
+    show stomachangry at right
     Stomach "Are you serious?"
     Stomach "Doing that would basically kill me."
-    Stomach "Im {i}right{/i} beside the corruption."
-    Heart "No, but, doing that would stop infection actually"
+    Stomach "I'm {i}right{/i} beside the corruption."
+    hide heartnormal
+    show heartangry at left
+    Heart "No, but, doing that would stop infection actually."
     Stomach "It's going to {i}kill{i} me."
-
+    window hide
+    pause 1.0
+    hide heartangry 
+    show heartnormal at left
     Heart "We need to stop it though."
     Heart "If you're not gonna do it yourself, I'll order the white blood cells to break open your walls."
+    hide stomachangry
+    show stomachnormal at right
     Stomach "Hell, let's see you try."
+    hide heartnormal
+    show heartangry at left
     Heart "Liver! Release your pent up toxin into the stomach."
+    window hide
+    pause 1.0
+    hide heartangry
+    show heartbegging at left
     Heart "...Please."
-    menu:
-        "As you wish":
-            jump minigame
-        "Let's put a stop to the infighting":
-            jump part2
+    hide stomachnormal
+    show livernormal at right
+    pause 1.0
+    Liver "How about let's put a stop to the infighting instead."
+    jump part2
+
+label minigame:
+    #targets pop up, and you shoot them, then they explode
+    show screen target1
+    show screen target2
+    show screen target3
+    show screen target4
+    jump check
+
+label check:
+    pass
 
 label part2:
+    pause 2.0
+    scene bg meat
+    show stomachnormal at right
     Stomach "Wait, stop! We can figure something out right?"
+    show stomachangry
     Stomach "Kidneys, say something!"
     Stomach "This heart bastard is trying to kill both of us here!"
+    show kidneysnormal at right:
+        xzoom -1.0
     Kidneys "..."
     Stomach "Kidneys...?"
 
+    hide stomachangry
+    show lungsnormal at right
     Lungs "Oh my days..."
+    show lungsscared
     Lung "Kidneys, are you infected?"
 
     Kidneys "..........maybe"
+    hide kidneysnormal
+    show heartnormal at left
     Heart "Yeah, ok, definitely killing Kidneys, Liver, hurry up."
+    hide lungsscared
+    show stomachangry at right
     Stomach "Hold on, wait a moment, aren't we going too fast?"
+    show stomachnormal
     Stomach "Like the Kidneys are still conscious, unlike the Intestines."
     Stomach "Can't we save them?"
 
     #Screen shakes and zooms out, Liolite wakes up, eyes half-lided
+    scene bg liolite
     Liolite "So noisy..."
     Liolite "....uuuuuuhhg..."
+    window hide
     pause 2.0
     Liolite "antidote..."
-    "<i>...huff...huff...<i>"
-
+    "{i}...huff...huff..."
+    #scene bg meat
     Stomach "Antidote! We're saved!"
     Lungs "Oh thank goodness, it was getting messy"
 
-    "<i>Cough... cough cough...<i>"
+    "{i}Cough... cough cough..."
     #Liolite falls unconscious again
     #zoom into the body once more
 
+    #scene bg meat
+    show stomachangry at right
     Stomach "NO! GET UP!"
     Stomach "DANG IT! YOU CAN'T DIE NOW!"
+    show lungsnormal at left:
+        xzoom -1.0
     Lungs "No, wait, she's totally gonna get back up!"
 
-    "<i>The body does not get back up<i>"
-
+    "The body does not get back up"
+    show stomachnormal
     Stomach "BRAIN! Wake the body up right now!"
+    window hide
+    pause 1.0
 
-    #brain unresponsive
-
+    hide lungsnormal
+    show heartnormal at left
     Heart "He won't respond."
     Heart "Lost too much blood, remember?"
+    window hide
     pause 1.0
+    show hearthappy
     Heart "In any case, getting rid of the stomach would stop the infection spreading any further."
     Heart "All in favour of getting rid of the stomach (again), say aye!"
     menu:
         "Aye!":
-            jump yes_route
+            jump aye
         "...":
-            jump no_route
-    
-label no_route:
+            jump silence
+
+
+label silence: 
+    show heartangry at left
     Heart "Liver, Lungs, what's with the silence?"
-    Heart "There's no way right."
-label yes_route:
+    window hide
+    pause 1.0
+    show heartnormal
+    Heart "We {i}have{/i} to do this, you know?"
+    window hide
+    pause 1.0
+    show lungsscared at left
+    Lungs "I'm sorry Heart, I'll wake Brain up by constricting oxygen flow."
+    Heart "Why? We don't need to involve her."
+    #play sound "constriction.wav"
+    hide lungsscared
+    show brainnormal at left
+    Brain "What the hell is happening?"
+    hide heartnormal
+    show livernormal at right:
+        xzoom -1.0
+    Liver "Infection. Got Intestines and Kidneys. Lungs is almost there."
+    Brain "Well, that's no good."
+    Brain "I think the body has an antidote, though I can't connect to the conscious half."
+    hide livernormal
+    show hearthappy at right
+    Heart "That leaves us with only one option, no?"
+    jump end
+
+
+label aye:
+    #scene bg meat
+    show lungsscared at left
     Lungs ".....I'm sorry, aye."
-    #sfx stomach explosion
-    Liver "She's really gone."
-    Heart "There's no time to waste, you need to help me out of here."
+    jump end
 
-    return
+label end:
+    #scene bg meat
+    show hearthappy at right
+    Heart "Liver, shoot it."
+    #>>sfx stomach explosion
+    window hide
+    pause 1.0
+    show lungsscared at left
+    Lungs "I don't know if this is a good time to bring this up but..."
+    Lungs "I inhaled some of the corrupted particles."
+    window hide
+    pause 0.5
+    show lungsnormal 
+    Lungs "It's not progressing very fast, but it's still progressing."
+    show heartnormal
+    Heart "Well."
+    Heart "There's no point in saving this body then."
+    Heart "Since more than half of us organs are corrupted now."
+    Heart "Liver, would you mind holding still for a second?"
+    menu:
+        "Of course.":
+            jump escape
+        "Get off me.":
+            jump escape
 
-label minigame:
-    #targets pop up, and you shoot them, then they explode
-    scene ThroneRoomWithKing_medium at Zoom
+label escape:
+    scene bg black with fade
+    #play sound squish
+    #play sound schlorp
+    Heart "Stop wiggling..."
+    window hide
+    pause 1.0
+    #play sfx pierce
+    scene bg pierce with shake
+    scene bg black with fade
+
+    
 
